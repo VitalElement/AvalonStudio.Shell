@@ -190,7 +190,7 @@ namespace AvalonStudio.Shell
 
         public StatusBarViewModel StatusBar => _statusBar.Value;
 
-        private ToolbarViewModel StandardToolbar { get; }
+        public ToolbarViewModel StandardToolbar { get; }
 
         public IEnumerable<KeyBinding> KeyBindings => _keyBindings;
 

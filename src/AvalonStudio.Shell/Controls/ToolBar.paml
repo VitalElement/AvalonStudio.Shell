@@ -40,7 +40,11 @@
 
         <DataTemplate DataType="mod:MenuItemModel">
           <Button BorderThickness="0" Margin="0" Height="18" Width="18" Command="{Binding Command}" ToolTip.Tip="{Binding Label}">
-            <TextBlock Text="{Binding Label}" />
+            <Image Width="16" Height="16" Stretch="Uniform">
+              <Image.Source>
+                <DrawingImage Drawing="{Binding Icon}" />
+              </Image.Source>
+            </Image>
           </Button>
         </DataTemplate>
       </ItemsControl.DataTemplates>

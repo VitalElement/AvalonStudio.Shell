@@ -19,7 +19,7 @@ namespace ShellExampleApp.Commands
             _shell = IoC.Get<IShell>();
 
             AboutCommand = new CommandDefinition(
-                "About", commandIconService.GetCompletionKindImage("Undo"), ReactiveCommand.Create(ShowAboutDialog));
+                "About", commandIconService.GetCompletionKindImage("About"), ReactiveCommand.Create(ShowAboutDialog));
         }
 
         private void ShowAboutDialog()
