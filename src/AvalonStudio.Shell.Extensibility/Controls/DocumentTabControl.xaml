@@ -10,7 +10,7 @@
                         <TabStrip Name="strip"  ItemsSource="{TemplateBinding ItemsSource}"  SelectedIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}" ItemTemplate="{TemplateBinding HeaderTemplate}">
                             <TabStrip.Styles>
                                 <Style Selector="TabStripItem">
-                                    <Setter Property="DockPanel.Dock" Value="{Binding Dock}" />
+                                    <Setter Property="DockPanel.Dock" Value="{ReflectionBinding Dock}" />
                                 </Style>
                             </TabStrip.Styles>
                             <TabStrip.ItemsPanel>

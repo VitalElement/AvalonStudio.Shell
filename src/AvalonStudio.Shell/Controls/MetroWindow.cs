@@ -69,7 +69,7 @@ namespace AvalonStudio.Shell.Controls
                 // The template supplies its own title bar and window controls. Keep
                 // the platform title bar hidden so Windows does not render a second
                 // minimise/maximise/close button set above it.
-                SystemDecorations = SystemDecorations.None;
+                WindowDecorations = Avalonia.Controls.WindowDecorations.None;
 
                 if(RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                 {

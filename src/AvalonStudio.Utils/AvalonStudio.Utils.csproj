@@ -6,9 +6,7 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia" />
-    <PackageReference Include="Avalonia.Xaml.Behaviors" />
-    <PackageReference Include="Avalonia.Xaml.Interactions" />
-    <PackageReference Include="Avalonia.Xaml.Interactions.Custom" />
+    <PackageReference Include="Xaml.Behaviors.Avalonia" />
     <PackageReference Include="System.Reactive" Version="$(SystemReactiveVersion)" />
   </ItemGroup>
 

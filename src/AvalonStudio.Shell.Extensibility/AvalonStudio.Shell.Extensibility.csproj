@@ -18,7 +18,7 @@
     <PackageReference Include="System.Composition" />
     <PackageReference Include="System.Composition.AttributedModel" />
     <PackageReference Include="Dock.Avalonia" />
-    <PackageReference Include="Avalonia.Xaml.Interactivity" />
+    <PackageReference Include="Xaml.Behaviors.Avalonia" />
   </ItemGroup>
 
 </Project>

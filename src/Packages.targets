@@ -4,11 +4,8 @@
     <PackageReference Update="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Update="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
     <PackageReference Update="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
-    <PackageReference Update="Avalonia.ReactiveUI" Version="$(AvaloniaReactiveUIVersion)" />
-    <PackageReference Update="Avalonia.Xaml.Behaviors" Version="$(AvaloniaBehaviorsVersion)" />
-    <PackageReference Update="Avalonia.Xaml.Interactions" Version="$(AvaloniaBehaviorsVersion)" />
-    <PackageReference Update="Avalonia.Xaml.Interactivity" Version="$(AvaloniaBehaviorsVersion)" />
-    <PackageReference Update="Avalonia.Xaml.Interactions.Custom" Version="$(AvaloniaBehaviorsVersion)" />
+    <PackageReference Update="ReactiveUI.Avalonia" Version="$(ReactiveUIAvaloniaVersion)" />
+    <PackageReference Update="Xaml.Behaviors.Avalonia" Version="$(XamlBehaviorsVersion)" />
     <PackageReference Update="Newtonsoft.Json" Version="$(NewtonsoftJsonVersion)" />
     <PackageReference Update="ReactiveUI" Version="$(ReactiveUIVersion)" />
     <PackageReference Update="Dock.Avalonia" Version="$(DockVersion)" />

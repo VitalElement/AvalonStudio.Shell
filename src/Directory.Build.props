@@ -3,6 +3,7 @@
   <PropertyGroup>
     <LangVersion>Latest</LangVersion>
     <Deterministic>true</Deterministic>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
   <Import Project="Versions.props" />

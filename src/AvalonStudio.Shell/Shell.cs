@@ -1,6 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.ReactiveUI;
+using ReactiveUI.Avalonia;
 using AvalonStudio.Extensibility;
 using AvalonStudio.Shell.Extensibility.Platforms;
 using Dock.Model.Core;
@@ -14,7 +14,7 @@ namespace AvalonStudio.Shell
         public static void StartShellApp(this AppBuilder builder, string appName, ShellAppMainDelegate main, string[] args, IFactory layoutFactory = null)
 		{
 			builder
-                .UseReactiveUI()
+                .UseReactiveUI(_ => { })
                 .AfterSetup(_ =>
 			{
 				Platform.AppName = appName;
