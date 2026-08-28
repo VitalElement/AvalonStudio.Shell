@@ -4,6 +4,7 @@ using System.Linq;
 using Nuke.Common;
 using Nuke.Common.Execution;
 using Nuke.Common.Git;
+using Nuke.Common.IO;
 using Nuke.Common.ProjectModel;
 using Nuke.Common.Tooling;
 using Nuke.Common.Tools.DotNet;
@@ -76,14 +77,14 @@ partial class Build : NukeBuild
         .Before(Restore)
         .Executes(() =>
         {
-			DeleteDirectories(Parameters.BuildDirs);
-			EnsureCleanDirectories(Parameters.BuildDirs);
-			EnsureCleanDirectory(Parameters.ArtifactsDir);
-			EnsureCleanDirectory(Parameters.NugetIntermediateRoot);
-			EnsureCleanDirectory(Parameters.NugetRoot);
-			EnsureCleanDirectory(Parameters.ZipRoot);
-			EnsureCleanDirectory(Parameters.TestResultsRoot);
-			EnsureCleanDirectory(OutputDirectory);
+			foreach (var directory in Parameters.BuildDirs)
+				directory.DeleteDirectory();
+			Parameters.ArtifactsDir.CreateOrCleanDirectory();
+			Parameters.NugetIntermediateRoot.CreateOrCleanDirectory();
+			Parameters.NugetRoot.CreateOrCleanDirectory();
+			Parameters.ZipRoot.CreateOrCleanDirectory();
+			Parameters.TestResultsRoot.CreateOrCleanDirectory();
+			OutputDirectory.CreateOrCleanDirectory();
         });
 
     Target Restore => _ => _
@@ -100,8 +101,8 @@ partial class Build : NukeBuild
             DotNetBuild(s => s
                 .SetProjectFile(Solution)
                 .SetConfiguration(Configuration)
-                .SetAssemblyVersion(GitVersion.GetNormalizedAssemblyVersion())
-                .SetFileVersion(GitVersion.GetNormalizedFileVersion())
+                .SetAssemblyVersion(GitVersion.AssemblySemVer)
+                .SetFileVersion(GitVersion.AssemblySemFileVer)
                 .SetInformationalVersion(GitVersion.InformationalVersion)
                 .EnableNoRestore());
         });
@@ -110,10 +111,11 @@ partial class Build : NukeBuild
 	.DependsOn(Compile)
 	.Executes(() =>
 	{
-		EnsureCleanDirectory(Parameters.NugetIntermediateRoot);
+		Parameters.NugetIntermediateRoot.CreateOrCleanDirectory();
 
-		DotNetPack(Solution, x =>
-		x.SetConfiguration(Configuration)
+		DotNetPack(x => x
+		.SetProject(Solution)
+		.SetConfiguration(Configuration)
 		.SetOutputDirectory(Parameters.NugetIntermediateRoot)
 		.AddProperty("PackageVersion", Parameters.Version));
 	});
@@ -125,7 +127,7 @@ partial class Build : NukeBuild
 		{
 			var logger = new NumergeNukeLogger();
 			var config = Numerge.MergeConfiguration.LoadFile(RootDirectory / "build" / "numerge.config");
-			EnsureCleanDirectory(Parameters.NugetRoot);
+			Parameters.NugetRoot.CreateOrCleanDirectory();
 			if (!Numerge.NugetPackageMerger.Merge(Parameters.NugetIntermediateRoot, Parameters.NugetRoot, config,
 				logger))
 				throw new Exception("Package merge failed");
