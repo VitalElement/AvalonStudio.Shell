@@ -66,6 +66,11 @@ namespace AvalonStudio.Shell.Controls
                 // do this in code or we get a delay in osx.
                 ClientDecorations = true;
 
+                // The template supplies its own title bar and window controls. Keep
+                // the platform title bar hidden so Windows does not render a second
+                // minimise/maximise/close button set above it.
+                SystemDecorations = SystemDecorations.None;
+
                 if(RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                 {
                     // Avalonia 11+ exposes the native handle through TopLevel rather
