@@ -1,14 +1,15 @@
 ﻿using AvalonStudio.Documents;
 using AvalonStudio.MVVM;
-using Dock.Model;
+using Dock.Model.Core;
 using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Core;
 using ReactiveUI;
 using System;
 using System.Linq;
 
 namespace AvalonStudio.Shell
 {
-	abstract class AvalonStudioTab<T> : ViewModel, IDockable where T : IDockableViewModel
+	abstract class AvalonStudioTab<T> : DockableBase where T : IDockableViewModel
     {
         T _model;
 
@@ -22,30 +23,7 @@ namespace AvalonStudio.Shell
                 .Subscribe(title => Title = title);
         }
 
-        public string Id { get; set; }
-
-
-        private string _title;
-
-        public string Title
-        {
-            get { return _title; }
-            set { this.RaiseAndSetIfChanged(ref _title, value); }
-        }
-
-
-        private object _context;
-
-        public object Context
-        {
-            get { return _context; }
-            set { this.RaiseAndSetIfChanged(ref _context, value); }
-        }
-
-        public IDockable Owner { get; set; }
-        public IFactory Factory { get; set; }
-
-        public bool OnClose()
+        public override bool OnClose()
         {
             return _model.OnClose();
         }
@@ -55,7 +33,7 @@ namespace AvalonStudio.Shell
 			_model.OnOpen();
 		}
 
-        public void OnSelected()
+        public override void OnSelected()
         {
             
         }
@@ -105,7 +83,7 @@ namespace AvalonStudio.Shell
 
                 if (currentTab != null)
                 {
-                    dock.Factory.UpdateDockable(currentTab, currentTab.Owner);
+                    dock.Factory.InitDockable(currentTab, currentTab.Owner);
                 }
             }
 

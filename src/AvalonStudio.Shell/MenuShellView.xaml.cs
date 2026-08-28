@@ -7,7 +7,7 @@ using AvalonStudio.Shell.Controls;
 
 namespace AvalonStudio.Shell
 {
-	public class MenuShellView : UserControl
+    public partial class MenuShellView : UserControl
 	{
 		public MenuShellView()
 		{

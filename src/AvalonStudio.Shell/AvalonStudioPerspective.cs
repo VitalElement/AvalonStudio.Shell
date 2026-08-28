@@ -1,6 +1,6 @@
 using AvalonStudio.Extensibility;
 using AvalonStudio.MVVM;
-using Dock.Model;
+using Dock.Model.Core;
 using Dock.Model.Controls;
 using ReactiveUI;
 using System;

@@ -9,7 +9,7 @@ using Dock.Avalonia.Controls;
 
 namespace AvalonStudio.Shell
 {
-	public class ShellView : UserControl
+	public partial class ShellView : UserControl
 	{
 		public ShellView()
 		{

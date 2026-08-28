@@ -1,7 +1,9 @@
 ﻿using AvaloniaDemo.ViewModels.Views;
 using Dock.Avalonia.Controls;
-using Dock.Model;
+using Dock.Model.Core;
 using Dock.Model.Controls;
+using Dock.Model.ReactiveUI;
+using Dock.Model.ReactiveUI.Controls;
 using ReactiveUI;
 using System;
 using System.Collections.Generic;
@@ -32,7 +34,7 @@ namespace AvalonStudio.Docking
         }
 
         /// <inheritdoc/>
-        public override IDock CreateLayout()
+        public override IRootDock CreateLayout()
         {
             var documentDock = new AvalonStudioDocumentDock
             {
@@ -108,7 +110,7 @@ namespace AvalonStudio.Docking
 
         }
 
-        public override void UpdateDockable(IDockable view, IDockable parent)
+        public void UpdateDockable(IDockable view, IDockable parent)
         {
             view.Owner = parent;
 
@@ -133,7 +135,7 @@ namespace AvalonStudio.Docking
                 {
                     foreach (var child in rootDock.Windows)
                     {
-                        UpdateDockWindow(child, view);
+                        InitDockWindow(child, view);
                     }
                 }
             }
@@ -157,13 +159,13 @@ namespace AvalonStudio.Docking
 
             if (layout is IRootDock layoutWindowsHost)
             {
-                layoutWindowsHost.ShowWindows();
+                layoutWindowsHost.ShowWindows.Execute(null);
                 if (layout is IDock layoutViewsHost)
                 {
                     layoutViewsHost.ActiveDockable = layoutViewsHost.DefaultDockable;
                     if (layoutViewsHost.ActiveDockable is IRootDock currentViewWindowsHost)
                     {
-                        currentViewWindowsHost.ShowWindows();
+                        currentViewWindowsHost.ShowWindows.Execute(null);
                     }
                 }
             }

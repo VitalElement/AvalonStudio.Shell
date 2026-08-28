@@ -35,20 +35,6 @@
             <Setter Property="TextBlock.Foreground" Value="{DynamicResource ApplicationAccentForegroundBrush}" />
         </Style>
 
-        <Style Selector="DropDownItem:selected /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource ApplicationAccentBrushLow}" />
-        </Style>
-        <Style Selector="DropDownItem:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource ApplicationAccentBrushLow}" />
-        </Style>
-
-        <Style Selector="DropDownItem:selected">
-            <Setter Property="Foreground" Value="{DynamicResource ApplicationAccentForegroundBrush}" />
-        </Style>
-        <Style Selector="DropDownItem:pointerover">
-            <Setter Property="Foreground" Value="{DynamicResource ApplicationAccentForegroundBrush}" />
-        </Style>
-
         <!-- GridSplitter.vertical -->
         <Style Selector="GridSplitter:vertical">
             <Setter Property="Width" Value="6" />

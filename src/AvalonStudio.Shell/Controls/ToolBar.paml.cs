@@ -4,7 +4,7 @@ using Avalonia.Markup.Xaml;
 
 namespace AvalonStudio.Shell.Controls
 {
-    public class ToolBar : UserControl
+    public partial class ToolBar : UserControl
     {
         public ToolBar()
         {

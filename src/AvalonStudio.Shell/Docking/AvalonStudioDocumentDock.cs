@@ -1,6 +1,7 @@
 ﻿using AvalonStudio.Shell;
-using Dock.Model;
+using Dock.Model.Core;
 using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvalonStudio.Docking
 {
@@ -12,13 +13,9 @@ namespace AvalonStudio.Docking
             return base.OnClose();
         }
 
-        public override IDockable Clone()
+        public IDockable Clone()
         {
-            var result = base.Clone() as AvalonStudioDocumentDock;
-
-            result.VisibleDockables = this.VisibleDockables;
-
-            return result;
+            return this;
         }
     }
 }

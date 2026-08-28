@@ -1,5 +1,7 @@
 ﻿using AvalonStudio.Shell;
+using Dock.Model.Core;
 using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvalonStudio.Docking
 {

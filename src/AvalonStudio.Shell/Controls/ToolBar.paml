@@ -26,7 +26,7 @@
   </UserControl.Styles>
 
   <Grid>
-    <ItemsControl Items="{Binding Items}">
+    <ItemsControl ItemsSource="{Binding Items}">
       <ItemsControl.ItemsPanel>
         <ItemsPanelTemplate>
           <StackPanel Orientation="Horizontal" Spacing="1" />
@@ -40,7 +40,7 @@
 
         <DataTemplate DataType="mod:MenuItemModel">
           <Button BorderThickness="0" Margin="0" Height="18" Width="18" Command="{Binding Command}" ToolTip.Tip="{Binding Label}">
-            <DrawingPresenter Drawing="{Binding Icon}" Width="16" Height="16" />
+            <TextBlock Text="{Binding Label}" />
           </Button>
         </DataTemplate>
       </ItemsControl.DataTemplates>

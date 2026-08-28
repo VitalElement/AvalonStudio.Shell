@@ -24,11 +24,11 @@ namespace AvalonStudio.Extensibility.Converters
                 {
                     if (menu != null)
                     {
-                        menu.Add(new NativeMenuItemSeperator());
+                        menu.Add(new NativeMenuItemSeparator());
                     }
                     else
                     {
-                        result.Add(new NativeMenuItemSeperator());
+                        result.Add(new NativeMenuItemSeparator());
                     }
                 }
                 else

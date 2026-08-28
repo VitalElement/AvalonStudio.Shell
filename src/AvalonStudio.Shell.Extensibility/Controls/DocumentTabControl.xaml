@@ -7,7 +7,7 @@
             <ControlTemplate>
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top">
-                        <TabStrip Name="strip"  Items="{TemplateBinding Items}"  SelectedIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}" ItemTemplate="{TemplateBinding HeaderTemplate}">
+                        <TabStrip Name="strip"  ItemsSource="{TemplateBinding ItemsSource}"  SelectedIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}" ItemTemplate="{TemplateBinding HeaderTemplate}">
                             <TabStrip.Styles>
                                 <Style Selector="TabStripItem">
                                     <Setter Property="DockPanel.Dock" Value="{Binding Dock}" />
@@ -23,7 +23,7 @@
                         <ContentControl Content="{TemplateBinding HeaderSeperatorContent}" />
                     </StackPanel>
 
-                    <Carousel Name="PART_Carousel"  Items="{TemplateBinding Items}" SelectedIndex="{TemplateBinding SelectedIndex}" IsVirtualized="false" ItemTemplate="{TemplateBinding ItemTemplate}" />
+                    <Carousel Name="PART_Carousel"  ItemsSource="{TemplateBinding ItemsSource}" SelectedIndex="{TemplateBinding SelectedIndex}" ItemTemplate="{TemplateBinding ItemTemplate}" />
                 </DockPanel>
             </ControlTemplate>
         </Setter>

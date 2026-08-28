@@ -40,7 +40,7 @@ namespace AvalonStudio.Utils.Behaviors
                         _currentWindow.DataContext = DataContext;
                     }
 
-                    var mainWindow = AssociatedObject.GetVisualRoot() as Window;
+                    var mainWindow = TopLevel.GetTopLevel(AssociatedObject) as Window;
                     _currentWindow.ShowDialog(mainWindow);
                 }
                 else

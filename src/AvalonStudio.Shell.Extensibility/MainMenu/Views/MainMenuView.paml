@@ -19,7 +19,7 @@
       </beh:AttachNativeMenuBehavior>
     </i:Interaction.Behaviors>
 
-    <Menu Items="{CompiledBinding Items}" x:DataType="vmod:MenuViewModel">
+    <Menu ItemsSource="{CompiledBinding Items}" x:DataType="vmod:MenuViewModel">
       <i:Interaction.Behaviors>
         <beh:HideWhenNativeMenuExportedBehavior />
       </i:Interaction.Behaviors>
@@ -30,14 +30,7 @@
 
         <Style Selector="MenuItem" x:DataType="mod:MenuItemModel">
           <Setter Property="Command" Value="{CompiledBinding Command}" />
-          <Setter Property="Items" Value="{CompiledBinding Children}" />
-          <Setter Property="Icon">
-            <Setter.Value>
-              <Template>
-                <DrawingPresenter Drawing="{CompiledBinding Icon}" />
-              </Template>
-            </Setter.Value>
-          </Setter>
+          <Setter Property="ItemsSource" Value="{CompiledBinding Children}" />
           <Setter Property="Header" Value="{CompiledBinding Label}" />
         </Style>
       </Menu.Styles>      
