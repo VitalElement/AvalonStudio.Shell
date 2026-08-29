@@ -1,6 +1,8 @@
 ﻿<UserControl x:Class="AvalonStudio.Shell.Controls.StatusBar"
              xmlns="https://github.com/avaloniaui"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AvalonStudio.Shell.Controls;assembly=AvalonStudio.Shell"
+             x:DataType="local:StatusBarViewModel"
              Background="{DynamicResource ThemeAccentBrush}" 
              Foreground="{DynamicResource ApplicationAccentForegroundBrush}">
   <Grid ColumnDefinitions="*,100, 60,60,60,60,60,15,15">

@@ -1,7 +1,9 @@
 ﻿<UserControl x:Class="AvalonStudio.Shell.Controls.ToolBar"
              xmlns="https://github.com/avaloniaui"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mod="clr-namespace:AvalonStudio.Menus.Models;assembly=AvalonStudio.Shell.Extensibility">
+             xmlns:mod="clr-namespace:AvalonStudio.Menus.Models;assembly=AvalonStudio.Shell.Extensibility"
+             xmlns:vm="clr-namespace:AvalonStudio.Toolbars.ViewModels;assembly=AvalonStudio.Shell.Extensibility"
+             x:DataType="vm:ToolbarViewModel">
   <UserControl.Styles>
     <Style Selector="Button /template/ ContentPresenter">
       <Setter Property="BorderThickness" Value="0"/>

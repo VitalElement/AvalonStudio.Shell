@@ -6,7 +6,9 @@
                       xmlns:ia="clr-namespace:Avalonia.Xaml.Interactions.Core;assembly=Xaml.Behaviors.Interactions"
                       xmlns:idc="clr-namespace:Dock.Avalonia.Controls;assembly=Dock.Avalonia"
                       xmlns:beh="clr-namespace:AvalonStudio.Utils.Behaviors;assembly=AvalonStudio.Utils"
+                      xmlns:local="clr-namespace:AvalonStudio.Shell;assembly=AvalonStudio.Shell"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:DataType="local:ShellViewModel"
                       FontFamily="{DynamicResource UiFont}" FontSize="14"
                       Foreground="{DynamicResource ThemeForegroundBrush}"
                       Focusable="True">
@@ -44,12 +46,10 @@
       </Setter>
     </Style>
   </UserControl.Styles>
-  <UserControl.KeyBindings>
-    <KeyBinding Command="{Binding EnableDebugModeCommand}" Gesture="CTRL+SHIFT+D" />
-  </UserControl.KeyBindings>
   <Grid RowDefinitions="Auto,*">
     <Grid Margin="0">
-        <cont:ToolBar DataContext="{Binding StandardToolbar}" Grid.Row="1" Margin="7 0 4 4" IsVisible="{Binding !!StandardToolbar}" />
+        <cont:ToolBar DataContext="{Binding StandardToolbar}" Grid.Row="1" Margin="7 0 4 4"
+                      IsVisible="{Binding !!DataContext, RelativeSource={RelativeSource Self}}" />
     </Grid>
 
     <Grid Grid.Row="1" Margin="0">

@@ -1,12 +1,14 @@
 ﻿<cont:MetroWindow x:Class="ShellExampleApp.MainWindow"
              xmlns="https://github.com/avaloniaui"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:local="clr-namespace:ShellExampleApp"
                       xmlns:cont="clr-namespace:AvalonStudio.Shell.Controls;assembly=AvalonStudio.Shell"
                       xmlns:i="clr-namespace:Avalonia.Xaml.Interactivity;assembly=Xaml.Behaviors.Interactivity"
                       xmlns:id="clr-namespace:Dock.Avalonia;assembly=Dock.Avalonia"
                       xmlns:shell="clr-namespace:AvalonStudio.Shell;assembly=AvalonStudio.Shell"
                       xmlns:beh="clr-namespace:AvalonStudio.Utils.Behaviors;assembly=AvalonStudio.Utils"
                       xmlns:menu="clr-namespace:AvalonStudio.Shell.Extensibility.MainMenu.Views;assembly=AvalonStudio.Shell.Extensibility"
+                      x:DataType="local:MainWindowViewModel"
                       Icon="avares://AvalonStudio.Shell/Assets/logo-256.png"
                       Title="AvalonStudio Shell Example Application"
                       FontFamily="{DynamicResource UiFont}" FontSize="14"
@@ -16,7 +18,8 @@
     </cont:MetroWindow.TitleBarContent>
 
     <i:Interaction.Behaviors>
-        <beh:OpenCloseWindowBehavior DataContext="{Binding ModalDialog}" WindowType="{x:Type cont:ModalDialog}" IsOpen="{Binding ModalDialog.IsVisible}" />
+        <beh:OpenCloseWindowBehavior DataContext="{Binding Shell.ModalDialog}" WindowType="{x:Type cont:ModalDialog}"
+                                     IsOpen="{Binding Shell.ModalDialog.IsVisible}" />
     </i:Interaction.Behaviors>
 
     <cont:MetroWindow.Styles>
@@ -56,10 +59,6 @@
             </Setter>
         </Style>
     </cont:MetroWindow.Styles>
-
-    <cont:MetroWindow.KeyBindings>
-        <KeyBinding Command="{Binding EnableDebugModeCommand}" Gesture="CTRL+SHIFT+D" />
-    </cont:MetroWindow.KeyBindings>
 
     <Grid RowDefinitions="*,25">
         <shell:ShellView DataContext="{Binding Shell}" />

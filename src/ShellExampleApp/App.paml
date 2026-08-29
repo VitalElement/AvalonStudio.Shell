@@ -7,7 +7,6 @@
              xmlns:Documents="clr-namespace:AvaloniaDemo.ViewModels.Documents;assembly=AvalonStudio"
              xmlns:Tools="clr-namespace:AvaloniaDemo.ViewModels.Tools;assembly=AvalonStudio"
              xmlns:cont="clr-namespace:AvalonStudio.Controls;assembly=AvalonStudio.Shell.Extensibility"
-             xmlns:Views="clr-namespace:AvaloniaDemo.ViewModels.Views;assembly=AvalonStudio.Shell"
              x:Class="ShellExampleApp.App">
   <Application.Styles>
     <fluent:FluentTheme />
@@ -20,22 +19,6 @@
     <StyleInclude Source="avares://AvalonStudio.Shell/Styles/GlobalStyles.xaml" />
   </Application.Styles>  
     <Application.DataTemplates>
-      <!-- Views -->
-      <DataTemplate DataType="Views:HomeView">
-        <Grid>
-          <StackPanel>
-            <TextBlock Text="{Binding Id}"/>
-            <TextBlock Text="{Binding Title}"/>
-            <TextBlock Text="{Binding Context}"/>
-            <Button Content="Main" Command="{Binding Context.Navigate}" CommandParameter="Main"/>
-          </StackPanel>
-        </Grid>
-      </DataTemplate>
-      <DataTemplate DataType="Views:MainView">
-        <Grid>
-          <ContentControl Content="{Binding CurrentView}"/>
-        </Grid>
-      </DataTemplate>
       <DataTemplate DataType="id:IDockable">
         <cont:ViewModelViewHost DataContext="{Binding Context}" />
       </DataTemplate>
