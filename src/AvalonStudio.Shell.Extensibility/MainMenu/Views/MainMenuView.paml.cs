@@ -3,7 +3,7 @@ using Avalonia.Markup.Xaml;
 
 namespace AvalonStudio.Shell.Extensibility.MainMenu.Views
 {
-    public class MainMenuView : UserControl
+    public partial class MainMenuView : UserControl
     {
         public MainMenuView()
         {

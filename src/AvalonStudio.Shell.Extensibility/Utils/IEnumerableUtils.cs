@@ -50,7 +50,7 @@ namespace AvalonStudio.Utils
 
         public static int IndexOf(this IEnumerable items, object item)
         {
-            Contract.Requires<ArgumentNullException>(items != null);
+            if (items == null) throw new ArgumentNullException(nameof(items));
 
             var list = items as IList;
 
@@ -78,7 +78,7 @@ namespace AvalonStudio.Utils
 
         public static object ElementAt(this IEnumerable items, int index)
         {
-            Contract.Requires<ArgumentNullException>(items != null);
+            if (items == null) throw new ArgumentNullException(nameof(items));
 
             var list = items as IList;
 

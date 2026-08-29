@@ -2,7 +2,7 @@ using Avalonia.Controls;
 using AvalonStudio.Documents;
 using AvalonStudio.Extensibility.Dialogs;
 using AvalonStudio.MVVM;
-using Dock.Model;
+using Dock.Model.Core;
 using Dock.Model.Controls;
 using System.Collections.Generic;
 
@@ -45,6 +45,6 @@ namespace AvalonStudio.Shell
 
         IReadOnlyList<IDocumentTabViewModel> Documents { get; }
 
-		IPanel Overlay { get; }
+		Panel Overlay { get; }
 	}
 }

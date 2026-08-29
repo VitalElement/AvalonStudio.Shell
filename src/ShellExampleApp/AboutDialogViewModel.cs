@@ -10,7 +10,7 @@ namespace ShellExampleApp
     {
         public AboutDialogViewModel() : base("About", true, false)
         {
-            OKCommand = ReactiveCommand.Create(()=>Close());
+            OKCommand = ReactiveCommand.Create<Unit, Unit>(_ => { Close(); return Unit.Default; });
         }
 
         public override ReactiveCommand<Unit, Unit> OKCommand { get; protected set; }

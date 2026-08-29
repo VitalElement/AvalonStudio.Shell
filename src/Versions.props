@@ -1,12 +1,16 @@
 <Project>
 
   <PropertyGroup>
-    <AvaloniaBehaviorsVersion>0.10.0</AvaloniaBehaviorsVersion>
-    <AvaloniaVersion>0.10.0</AvaloniaVersion>
-    <DockVersion>0.10.0</DockVersion>
-    <NewtonsoftJsonVersion>12.0.2</NewtonsoftJsonVersion>
-    <ReactiveUIVersion>12.1.1</ReactiveUIVersion>
-    <SystemCompositionVersion>1.0.31</SystemCompositionVersion>
+    <AvaloniaVersion>12.1.1</AvaloniaVersion>
+    <ReactiveUIAvaloniaVersion>12.1.1</ReactiveUIAvaloniaVersion>
+    <XamlBehaviorsVersion>12.0.7</XamlBehaviorsVersion>
+    <DockVersion>12.1.0</DockVersion>
+    <NewtonsoftJsonVersion>13.0.3</NewtonsoftJsonVersion>
+    <ReactiveUIVersion>24.1.0</ReactiveUIVersion>
+    <SystemCompositionVersion>10.0.11</SystemCompositionVersion>
+    <MicrosoftExtensionsDependencyModelVersion>10.0.11</MicrosoftExtensionsDependencyModelVersion>
+    <SystemCollectionsImmutableVersion>9.0.0</SystemCollectionsImmutableVersion>
+    <SystemReactiveVersion>7.0.0</SystemReactiveVersion>
   </PropertyGroup>
 
 </Project>

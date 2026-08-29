@@ -16,7 +16,7 @@ namespace AvalonStudio.Commands
             {
                 if (!_cache.TryGetValue(icon, out var image))
                 {
-                    if (Application.Current.Styles.TryGetResource(icon.ToString(), out object resource))
+                    if (Application.Current.Styles.TryGetResource(icon.ToString(), null, out object resource))
                     {
                         image = resource as DrawingGroup;
                         _cache.Add(icon, image);

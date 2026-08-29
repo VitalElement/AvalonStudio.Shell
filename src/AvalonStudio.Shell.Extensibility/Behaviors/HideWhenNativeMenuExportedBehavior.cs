@@ -17,7 +17,7 @@ namespace AvalonStudio.Shell.Extensibility.Behaviors
                 .Take(1)
                 .Subscribe(x =>
                 {
-                    if (AssociatedObject.GetVisualRoot() is TopLevel tl)
+                    if (TopLevel.GetTopLevel(AssociatedObject) is TopLevel tl)
                     {
                         if (NativeMenu.GetIsNativeMenuExported(tl))
                         {

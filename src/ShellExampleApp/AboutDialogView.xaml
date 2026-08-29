@@ -1,6 +1,8 @@
 ﻿<UserControl x:Class="ShellExampleApp.AboutDialogView"
              xmlns="https://github.com/avaloniaui"
-              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"             
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ShellExampleApp"
+             x:DataType="local:AboutDialogViewModel"
              Background="{DynamicResource ThemeBackgroundBrush}" MinWidth="800" MinHeight="600">
     <DockPanel>
         <Grid DockPanel.Dock ="Top" Background="WhiteSmoke">

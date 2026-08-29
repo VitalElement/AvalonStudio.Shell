@@ -33,7 +33,7 @@ namespace AvalonStudio.Shell.Extensibility.Behaviors
                 {
                     if (Menu != null)
                     {
-                        if (AssociatedObject.GetVisualRoot() is TopLevel tl)
+                        if (TopLevel.GetTopLevel(AssociatedObject) is TopLevel tl)
                         {
                             NativeMenu.SetMenu(tl, Menu);
                         }

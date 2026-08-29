@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using Nuke.Common;
-using Nuke.Common.BuildServers;
+using Nuke.Common.CI.AzurePipelines;
 using Nuke.Common.Execution;
 using Nuke.Common.IO;
 using static Nuke.Common.IO.FileSystemTasks;
@@ -53,7 +53,7 @@ public partial class Build
 		public AbsolutePath BinRoot { get; }
 		public AbsolutePath TestResultsRoot { get; }
 		public string DirSuffix { get; }
-		public List<string> BuildDirs { get; }
+		public List<AbsolutePath> BuildDirs { get; }
 		public string FileZipSuffix { get; }
 		public AbsolutePath ZipCoreArtifacts { get; }
 		public AbsolutePath ZipNuGetArtifacts { get; }
@@ -75,19 +75,18 @@ public partial class Build
 			MSBuildSolution = RootDirectory / "dirs.proj";
 
 			// PARAMETERS
-			IsLocalBuild = Host == HostType.Console;
 			IsRunningOnUnix = Environment.OSVersion.Platform == PlatformID.Unix ||
 							  Environment.OSVersion.Platform == PlatformID.MacOSX;
 			IsRunningOnWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-			IsRunningOnAzure = Host == HostType.TeamServices ||
-							   Environment.GetEnvironmentVariable("LOGNAME") == "vsts";
+			IsRunningOnAzure = AzurePipelines.Instance is not null;
+			IsLocalBuild = !IsRunningOnAzure;
 
 			if (IsRunningOnAzure)
 			{
-				RepositoryName = TeamServices.Instance.RepositoryUri;
-				RepositoryBranch = TeamServices.Instance.SourceBranch;
-				IsPullRequest = TeamServices.Instance.PullRequestId.HasValue;
-				IsMainRepo = StringComparer.OrdinalIgnoreCase.Equals(MainRepo, TeamServices.Instance.RepositoryUri);
+				RepositoryName = AzurePipelines.Instance.RepositoryUri;
+				RepositoryBranch = AzurePipelines.Instance.SourceBranch;
+				IsPullRequest = AzurePipelines.Instance.PullRequestId.HasValue;
+				IsMainRepo = StringComparer.OrdinalIgnoreCase.Equals(MainRepo, AzurePipelines.Instance.RepositoryUri);
 			}
 			IsMainRepo =
 				StringComparer.OrdinalIgnoreCase.Equals(MainRepo,
@@ -122,7 +121,9 @@ public partial class Build
 			ZipRoot = ArtifactsDir / "zip";
 			BinRoot = ArtifactsDir / "bin";
 			TestResultsRoot = ArtifactsDir / "test-results";
-			BuildDirs = GlobDirectories(RootDirectory, "**bin").Concat(GlobDirectories(RootDirectory, "**obj")).ToList();
+			BuildDirs = RootDirectory.GlobDirectories("**/bin")
+				.Concat(RootDirectory.GlobDirectories("**/obj"))
+				.ToList();
 			DirSuffix = Configuration;
 			FileZipSuffix = Version + ".zip";
 			ZipCoreArtifacts = ZipRoot / ("Avalonia-" + FileZipSuffix);

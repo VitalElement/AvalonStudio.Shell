@@ -25,7 +25,7 @@ namespace AvalonStudio.Extensibility.Dialogs
 			isVisible = false;
 			this.title = title;
 
-			CancelCommand = ReactiveCommand.Create(() => Close(false));
+			CancelCommand = ReactiveCommand.Create<Unit, Unit>(_ => { Close(false); return Unit.Default; });
 		}
 
 		public bool CancelButtonVisible

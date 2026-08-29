@@ -19,12 +19,10 @@ namespace AvalonStudio.Controls
     public class ViewModelViewHost : TemplatedControl
     {
         public static readonly AvaloniaProperty ViewModelProperty =
-            AvaloniaProperty.Register<ViewModelViewHost, object>(nameof(ViewModel), null, false, BindingMode.OneWay, null,
-                 notifying: somethingChanged);
+            AvaloniaProperty.Register<ViewModelViewHost, object>(nameof(ViewModel), defaultBindingMode: BindingMode.OneWay);
 
         public static readonly AvaloniaProperty DefaultContentProperty =
-            AvaloniaProperty.Register<ViewModelViewHost, object>(nameof(DefaultContent), null, false, BindingMode.OneWay, null,
-                notifying: somethingChanged);
+            AvaloniaProperty.Register<ViewModelViewHost, object>(nameof(DefaultContent), defaultBindingMode: BindingMode.OneWay);
 
         public static readonly AvaloniaProperty ViewContractObservableProperty =
             AvaloniaProperty.Register<ViewModelViewHost, IObservable<string>>(nameof(ViewContractObservable),
@@ -84,7 +82,7 @@ namespace AvalonStudio.Controls
             }
         }
 
-        private static void somethingChanged(IAvaloniaObject dependencyObject, bool changed)
+        private static void somethingChanged(AvaloniaObject dependencyObject, bool changed)
         {
             if (changed)
             {

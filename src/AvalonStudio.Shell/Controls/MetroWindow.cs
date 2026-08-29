@@ -5,7 +5,6 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
-using Avalonia.Styling;
 using AvalonStudio.Extensibility.Theme;
 using AvalonStudio.Extensibility.Utils;
 using System;
@@ -13,7 +12,7 @@ using System.Runtime.InteropServices;
 
 namespace AvalonStudio.Shell.Controls
 {
-    public class MetroWindow : Window, IStyleable
+    public class MetroWindow : Window
     {
         public enum ClassLongIndex : int
         {
@@ -65,16 +64,26 @@ namespace AvalonStudio.Shell.Controls
             if (!RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             {
                 // do this in code or we get a delay in osx.
-                HasSystemDecorations = false;
                 ClientDecorations = true;
+
+                // The template supplies its own title bar and window controls. Keep
+                // the platform title bar hidden so Windows does not render a second
+                // minimise/maximise/close button set above it.
+                WindowDecorations = Avalonia.Controls.WindowDecorations.None;
 
                 if(RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                 {
-                    var classes = (int)GetClassLongPtr(this.PlatformImpl.Handle.Handle, (int)ClassLongIndex.GCL_STYLE);
+                    // Avalonia 11+ exposes the native handle through TopLevel rather
+                    // than PlatformImpl.Handle.
+                    var nativeHandle = TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+                    if (nativeHandle != IntPtr.Zero)
+                    {
+                        var classes = (int)GetClassLongPtr(nativeHandle, (int)ClassLongIndex.GCL_STYLE);
 
-                    classes |= (int)0x00020000;
+                        classes |= (int)0x00020000;
 
-                    SetClassLong(this.PlatformImpl.Handle.Handle, ClassLongIndex.GCL_STYLE, new IntPtr(classes));
+                        SetClassLong(nativeHandle, ClassLongIndex.GCL_STYLE, new IntPtr(classes));
+                    }
                 }
             }
             else
@@ -84,8 +93,6 @@ namespace AvalonStudio.Shell.Controls
 
             if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
  			{
- 				HasSystemDecorations = true;
-
  				// This will need implementing properly once this is supported by avalonia itself.
  				//var color = (ColorTheme.CurrentTheme.Background as SolidColorBrush).Color;
  				//(PlatformImpl as Avalonia.Native.WindowImpl).SetTitleBarColor(color);
@@ -106,8 +113,6 @@ namespace AvalonStudio.Shell.Controls
         private Grid _leftVerticalGrip;
         private Button _minimiseButton;
 
-        private bool _mouseDown;
-        private Point _mouseDownPosition;
         private Button _restoreButton;
         private Path _restoreButtonPanelPath;
         private Grid _rightVerticalGrip;
@@ -129,7 +134,7 @@ namespace AvalonStudio.Shell.Controls
             set { SetValue(TitleBarContentProperty, value); }
         }
 
-        Type IStyleable.StyleKey => typeof(MetroWindow);
+        protected override Type StyleKeyOverride => typeof(MetroWindow);
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
@@ -167,18 +172,10 @@ namespace AvalonStudio.Shell.Controls
             }
             else if (_titleBar.IsPointerOver)
             {
-                _mouseDown = true;
-                _mouseDownPosition = e.GetPosition(this);
-
                 if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
                 {
                     BeginMoveDrag(e);
-                    _mouseDown = false;
                 }
-            }
-            else
-            {
-                _mouseDown = false;
             }
 
             base.OnPointerPressed(e);
@@ -186,7 +183,6 @@ namespace AvalonStudio.Shell.Controls
 
         protected override void OnPointerReleased(PointerReleasedEventArgs e)
         {
-            _mouseDown = false;
             base.OnPointerReleased(e);
         }
 
@@ -204,13 +200,13 @@ namespace AvalonStudio.Shell.Controls
             }
         }
 
-        protected override void OnPropertyChanged<T>(AvaloniaPropertyChangedEventArgs<T> change)
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);        
 
             if(change.Property == WindowStateProperty)
             {                
-                PseudoClasses.Set(":maximised", change.NewValue.HasValue && change.NewValue.GetValueOrDefault<WindowState>() == WindowState.Maximized);
+                PseudoClasses.Set(":maximised", change.NewValue is WindowState state && state == WindowState.Maximized);
             }            
         }
 

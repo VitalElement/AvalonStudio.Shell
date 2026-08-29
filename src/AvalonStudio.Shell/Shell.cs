@@ -1,9 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.ReactiveUI;
+using ReactiveUI.Avalonia;
 using AvalonStudio.Extensibility;
 using AvalonStudio.Shell.Extensibility.Platforms;
-using Dock.Model;
+using Dock.Model.Core;
 
 namespace AvalonStudio.Shell
 {
@@ -11,11 +11,10 @@ namespace AvalonStudio.Shell
 	{
         public delegate void ShellAppMainDelegate(string[] args);
 
-        public static void StartShellApp<TAppBuilder>(this TAppBuilder builder, string appName, ShellAppMainDelegate main, string[] args, IFactory layoutFactory = null)  
-            where TAppBuilder : AppBuilderBase<TAppBuilder>, new()
+        public static void StartShellApp(this AppBuilder builder, string appName, ShellAppMainDelegate main, string[] args, IFactory layoutFactory = null)
 		{
 			builder
-                .UseReactiveUI()
+                .UseReactiveUI(_ => { })
                 .AfterSetup(_ =>
 			{
 				Platform.AppName = appName;

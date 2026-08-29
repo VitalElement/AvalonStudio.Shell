@@ -53,7 +53,7 @@ namespace AvalonStudio.Controls
 
                 if (!InEditMode)
                 {
-                    var properties = e.GetPointerPoint(this).Properties;
+                    var properties = e.GetCurrentPoint(this).Properties;
                     if (e.ClickCount == 1 && properties.IsLeftButtonPressed && IsFocused)
                     {
                         _editClickTimer.Start();
@@ -71,11 +71,9 @@ namespace AvalonStudio.Controls
             }, RoutingStrategies.Tunnel);
         }
 
-        public static readonly DirectProperty<EditableTextBlock, string> TextProperty = TextBlock.TextProperty.AddOwner<EditableTextBlock>(
-                o => o.Text,
-                (o, v) => o.Text = v,
-                defaultBindingMode: BindingMode.TwoWay,
-                enableDataValidation: true);
+        public static readonly DirectProperty<EditableTextBlock, string> TextProperty =
+            AvaloniaProperty.RegisterDirect<EditableTextBlock, string>(nameof(Text), o => o.Text, (o, v) => o.Text = v,
+                defaultBindingMode: BindingMode.TwoWay);
 
         [Content]
         public string Text
@@ -142,7 +140,6 @@ namespace AvalonStudio.Controls
         {
             EditText = Text;
             InEditMode = true;
-            (VisualRoot as IInputRoot).MouseDevice.Capture(_textBox);
             _textBox.CaretIndex = Text.Length;
             _textBox.SelectionStart = 0;
             _textBox.SelectionEnd = Text.Length;
@@ -165,16 +162,15 @@ namespace AvalonStudio.Controls
             }
 
             InEditMode = false;
-            (VisualRoot as IInputRoot).MouseDevice.Capture(null);
         }
 
-        protected override void OnPropertyChanged<T>(AvaloniaPropertyChangedEventArgs<T> change)
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 
             if (change.Property == InEditModeProperty)
             {
-                PseudoClasses.Set(":editing", change.NewValue.GetValueOrDefault<bool>());
+                PseudoClasses.Set(":editing", change.NewValue is bool value && value);
             }
         }
     }

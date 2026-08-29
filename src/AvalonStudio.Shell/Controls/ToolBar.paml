@@ -1,7 +1,9 @@
 ﻿<UserControl x:Class="AvalonStudio.Shell.Controls.ToolBar"
              xmlns="https://github.com/avaloniaui"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mod="clr-namespace:AvalonStudio.Menus.Models;assembly=AvalonStudio.Shell.Extensibility">
+             xmlns:mod="clr-namespace:AvalonStudio.Menus.Models;assembly=AvalonStudio.Shell.Extensibility"
+             xmlns:vm="clr-namespace:AvalonStudio.Toolbars.ViewModels;assembly=AvalonStudio.Shell.Extensibility"
+             x:DataType="vm:ToolbarViewModel">
   <UserControl.Styles>
     <Style Selector="Button /template/ ContentPresenter">
       <Setter Property="BorderThickness" Value="0"/>
@@ -26,7 +28,7 @@
   </UserControl.Styles>
 
   <Grid>
-    <ItemsControl Items="{Binding Items}">
+    <ItemsControl ItemsSource="{Binding Items}">
       <ItemsControl.ItemsPanel>
         <ItemsPanelTemplate>
           <StackPanel Orientation="Horizontal" Spacing="1" />
@@ -40,7 +42,11 @@
 
         <DataTemplate DataType="mod:MenuItemModel">
           <Button BorderThickness="0" Margin="0" Height="18" Width="18" Command="{Binding Command}" ToolTip.Tip="{Binding Label}">
-            <DrawingPresenter Drawing="{Binding Icon}" Width="16" Height="16" />
+            <Image Width="16" Height="16" Stretch="Uniform">
+              <Image.Source>
+                <DrawingImage Drawing="{Binding Icon}" />
+              </Image.Source>
+            </Image>
           </Button>
         </DataTemplate>
       </ItemsControl.DataTemplates>

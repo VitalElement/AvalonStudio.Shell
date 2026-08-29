@@ -7,12 +7,12 @@ namespace ShellExampleApp
     {
         public MainWindowViewModel()
         {
-            Shell = IoC.Get<IShell>();
+            Shell = IoC.Get<ShellViewModel>();
 
             Shell.AddOrSelectDocument(() => new DocumentViewModel());
             Shell.AddOrSelectDocument(() => new WelcomeScreenViewModel());
         }
 
-        public IShell Shell { get; }
+        public ShellViewModel Shell { get; }
     }
 }

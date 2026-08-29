@@ -4,6 +4,25 @@ using System.Text;
 
 namespace AvalonStudio.Controls
 {
+    /// <summary>
+    /// Describes a brush applied to a range of text. Avalonia 11 removed the
+    /// former <c>FormattedTextStyleSpan</c> type; this lightweight value keeps
+    /// the StyledText API source-compatible while formatting remains optional.
+    /// </summary>
+    public sealed class FormattedTextStyleSpan
+    {
+        public FormattedTextStyleSpan(int start, int length, IBrush foreground)
+        {
+            Start = start;
+            Length = length;
+            Foreground = foreground;
+        }
+
+        public int Start { get; }
+        public int Length { get; }
+        public IBrush Foreground { get; }
+    }
+
     public class StyledText
     {
         private StringBuilder _builder;

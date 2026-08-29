@@ -12,7 +12,7 @@ using AvalonStudio.Shell.Controls;
 using AvalonStudio.Shell.Extensibility.Platforms;
 using AvalonStudio.Toolbars;
 using AvalonStudio.Toolbars.ViewModels;
-using Dock.Model;
+using Dock.Model.Core;
 using Dock.Model.Controls;
 using ReactiveUI;
 using System;
@@ -190,7 +190,7 @@ namespace AvalonStudio.Shell
 
         public StatusBarViewModel StatusBar => _statusBar.Value;
 
-        private ToolbarViewModel StandardToolbar { get; }
+        public ToolbarViewModel StandardToolbar { get; }
 
         public IEnumerable<KeyBinding> KeyBindings => _keyBindings;
 
@@ -198,7 +198,7 @@ namespace AvalonStudio.Shell
         {
             if (dock != null && dock.Owner is IDock owner)
             {
-                var clone = (IRootDock)dock.Clone();
+                var clone = dock as IRootDock;
                 
                 if (clone != null)
                 {
@@ -218,7 +218,7 @@ namespace AvalonStudio.Shell
             {
                 if (Root is IDock root)
                 {
-                    root.Navigate(dock);
+                    root.Navigate.Execute(dock);
                     root.Factory.SetFocusedDockable(root, dock);
                     root.DefaultDockable = dock;
 
@@ -300,7 +300,7 @@ namespace AvalonStudio.Shell
 			if(_documentViews[document].Owner is IDock dock)
 			{
 				dock.VisibleDockables.Remove(_documentViews[document]);
-				dock.Factory.UpdateDockable(_documentViews[document], dock);
+				dock.Factory.InitDockable(_documentViews[document], dock);
 			}
 
             _documentViews.Remove(document);
@@ -427,6 +427,6 @@ namespace AvalonStudio.Shell
             return document;
         }
 
-        public Avalonia.Controls.IPanel Overlay { get; internal set; }
+        public Avalonia.Controls.Panel Overlay { get; internal set; }
     }
 }

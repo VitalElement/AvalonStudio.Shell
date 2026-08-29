@@ -14,7 +14,7 @@ namespace AvalonStudio.Extensibility.Converters
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is string && targetType == typeof(IBitmap))
+            if (value is string)
             {
                 var uri = new Uri((string)value, UriKind.RelativeOrAbsolute);
                 var scheme = uri.IsAbsoluteUri ? uri.Scheme : "file";
@@ -25,8 +25,7 @@ namespace AvalonStudio.Extensibility.Converters
                         return new Bitmap((string)value);
 
                     default:
-                        var assets = AvaloniaLocator.Current.GetService<IAssetLoader>();
-                        return new Bitmap(assets.Open(uri));
+                        return new Bitmap(AssetLoader.Open(uri));
                 }
             }
 

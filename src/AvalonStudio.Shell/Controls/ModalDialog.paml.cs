@@ -3,7 +3,7 @@ using Avalonia.Markup.Xaml;
 
 namespace AvalonStudio.Shell.Controls
 {
-    public class ModalDialog : MetroWindow
+    public partial class ModalDialog : MetroWindow
     {
         public ModalDialog()
         {

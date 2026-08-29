@@ -4,30 +4,32 @@ using System.Windows.Input;
 
 namespace AvalonStudio.Utils.Behaviors
 {
+    // Avalonia properties must be owned by a non-generic type so they can be
+    // resolved reliably by XAML.
+    internal sealed class CommandBasedBehaviorProperties : AvaloniaObject
+    {
+        public static readonly StyledProperty<ICommand> CommandProperty =
+            AvaloniaProperty.Register<CommandBasedBehaviorProperties, ICommand>("Command");
+
+        public static readonly StyledProperty<object> CommandParameterProperty =
+            AvaloniaProperty.Register<CommandBasedBehaviorProperties, object>("CommandParameter");
+    }
+
     public class CommandBasedBehavior<T> : Behavior<T> where T : AvaloniaObject
     {
-        private ICommand _command;
+        public static readonly StyledProperty<ICommand> CommandProperty =
+            CommandBasedBehaviorProperties.CommandProperty;
 
-        /// <summary>
-        /// Defines the <see cref="Command"/> property.
-        /// </summary>
-        public static readonly DirectProperty<CommandBasedBehavior<T>, ICommand> CommandProperty =
-            AvaloniaProperty.RegisterDirect<CommandBasedBehavior<T>, ICommand>(nameof(Command),
-                commandBehavior => commandBehavior.Command, (commandBehavior, command) => commandBehavior.Command = command, enableDataValidation: true);
-
-        /// <summary>
-        /// Defines the <see cref="CommandParameter"/> property.
-        /// </summary>
         public static readonly StyledProperty<object> CommandParameterProperty =
-            AvaloniaProperty.Register<CommandBasedBehavior<T>, object>(nameof(CommandParameter));
+            CommandBasedBehaviorProperties.CommandParameterProperty;
 
         /// <summary>
         /// Gets or sets an <see cref="ICommand"/> to be invoked when the button is clicked.
         /// </summary>
         public ICommand Command
         {
-            get { return _command; }
-            set { SetAndRaise(CommandProperty, ref _command, value); }
+            get => GetValue(CommandProperty);
+            set => SetValue(CommandProperty, value);
         }
 
         /// <summary>

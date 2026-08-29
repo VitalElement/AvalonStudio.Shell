@@ -51,18 +51,18 @@ namespace AvalonStudio.Controls
             }
         }
 
-        protected override void OnPropertyChanged<T>(AvaloniaPropertyChangedEventArgs<T> change)
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 
 
             if (change.Property == IsFocusedProperty)
             {
-                UpdatePseudoClasses(change.NewValue.GetValueOrDefault<bool>(), null);
+                UpdatePseudoClasses(change.NewValue is bool value && value, null);
             }
             else if (change.Property == DockPanel.DockProperty)
             {
-                UpdatePseudoClasses(null, change.NewValue.GetValueOrDefault<Avalonia.Controls.Dock>());
+                UpdatePseudoClasses(null, change.NewValue is Avalonia.Controls.Dock dock ? dock : (Avalonia.Controls.Dock?)null);
             }
         }
     }
